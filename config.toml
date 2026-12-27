@@ -1,0 +1,41 @@
+# The Oracle: settings. Change, save, then run  ./restart.sh  on the Pi.
+# All horoscope texts are in texts.toml.
+
+[screen]
+fullscreen = true
+width = 800                  # only used in a window
+height = 480
+background = "#0C0E20"       # midnight
+name = "The Oracle"
+tagline = "What does 2027 have in store for you?"
+start_button = "ASK THE ORACLE"
+idle_seconds = 45            # back to the start screen if somebody walks away
+result_seconds = 12          # how long the result stays after printing
+
+[camera]
+width = 800
+height = 600
+countdown_seconds = 3
+
+[print]
+enabled = true
+name = "The Oracle"          # big title on the receipt
+page_url = ""                # address of your own results page (see README). "" = no QR code
+device = "auto"
+baudrate = 9600
+width_px = 384
+zoom = 1.15                  # crops the bent edges of the wide lens
+brightness = 1.15            # raise if faces print too dark
+contrast = 1.25
+# This print is long, so data goes out slowly. Gibberish? Raise chunk_delay.
+chunk_rows = 16
+chunk_delay = 0.08
+feed_lines = 8
+
+[page]                       # end of the results page. Run  python3 build_page.py  after a change
+credit = "The Oracle is an open source project by Lisa Wolf."
+link_text = "Visit lisawlf.com"
+link_url = "https://lisawlf.com/"
+
+[storage]
+save_photos = false          # true = keep every photo as a JPG in photos/

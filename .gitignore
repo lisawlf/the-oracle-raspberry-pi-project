@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.DS_Store
+*.log
+.oracle.lock
+reading_counter.txt
+photos/
+test_prints/
+preview.png
+# Seratonin is not free to redistribute
+assets/fonts/[Ss]er[ao]tonin*

@@ -1,0 +1,351 @@
+# Everything The Oracle says, on paper and on the web page.
+# Edit, then run  python3 build_page.py  (web page) and  ./restart.sh  on the Pi.
+# Keep the ORDER and NUMBER of entries once receipts are out: the QR codes point to positions.
+# Moon dates are calculated for Vienna time.
+
+# Third suggestion on every receipt
+ai_actions = [
+  "Let an AI argue against your favourite idea",
+  "Have an AI explain your job to a child. Correct it",
+  "Automate one boring task. Call someone instead",
+  "Before a decision, ask an AI what you forgot",
+  "Double-check one confident AI answer a week",
+  "Teach a colleague your best AI trick",
+]
+
+[match]
+same = "You think at the same speed."
+support = "You open doors for each other."
+opposite = "They see what you miss."
+questions = ["What are you stuck on?", "What would you build if nobody was watching?", "What did you change your mind about?", "What are you nerdy about right now?", "Which rule would you delete?"]
+
+[[signs]]
+name = "Aries"
+title = "The First Mover"
+reading = "You decide fast and explain later. People call it impatience. Mostly you can't stand watching a good idea wait for permission."
+traits = ["Has started before the kick-off", "Says what the room is thinking", "Bored by step four"]
+new_moon = "7 April"
+full_moon = "15 October"
+# web page only
+seen = "Energy. You walk in and the pace changes. People bring you things that are stuck because you get them moving."
+hidden = "You worry that you are only as good as your next start. Finishing feels like standing still, and standing still feels like losing."
+need = "A finisher at your side, and a boss who gives you the goal and leaves the route to you."
+blind = "You take silence for agreement. Half the room was still thinking."
+depth = "In 2027 your speed gets a direction. You will be asked to lead something that has no manual yet, which is the only kind of thing you enjoy leading. Choose one idea and stay past the exciting part. The people who doubted your patience will notice first."
+
+[[signs]]
+name = "Taurus"
+title = "The Compounder"
+reading = "You move slowly on purpose. While others announce, you build. You have been underestimated for it, and you remember by whom."
+traits = ["Says no once and means it", "Owns the good chair", "Still uses the system that works"]
+new_moon = "6 May"
+full_moon = "14 November"
+# web page only
+seen = "Calm. In a crisis people look at your face to find out how bad it is."
+hidden = "You stay too long. In jobs, in projects, in agreements that stopped being fair a while ago. Leaving feels like wasting what you put in."
+need = "Time to do it properly, and credit that arrives without you having to ask."
+blind = "You call it consistency. Sometimes it is fear of starting at zero."
+depth = "2027 pays you back. Something you built without applause becomes the thing others depend on, and that changes what you can ask for. Ask. Your patience is an asset, and this is the year you put a price on it."
+
+[[signs]]
+name = "Gemini"
+title = "The Connector"
+reading = "You are three people and all of them have a point. You get bored right before you get good, and you know it."
+traits = ["Forty tabs, all important", "Knows a guy for that", "Replies in seconds or in weeks"]
+new_moon = "4 June"
+full_moon = "13 December"
+# web page only
+seen = "Quickness. You turn a complicated thing into a sentence, and suddenly everyone has an opinion."
+hidden = "You suspect everyone else has one real talent while you have a collection of half ones. The collection is the talent."
+need = "Variety, a deadline, and one person who asks how the last idea ended."
+blind = "You say yes in the conversation and regret it in the calendar."
+depth = "In 2027 two parts of your life that never met start to talk to each other. A side interest becomes useful at work. An old contact fits a new problem. You are the bridge, so charge for the crossing. Pick one thread and follow it for longer than feels natural."
+
+[[signs]]
+name = "Cancer"
+title = "The Culture Keeper"
+reading = "You know who had a bad day before they do. You carry the mood of the room home with you, and nobody asked you to."
+traits = ["Remembers what you said in March", "Asks how you are and waits", "Fine. Totally fine."]
+new_moon = "4 July"
+full_moon = "24 December 2026"
+# web page only
+seen = "Warmth. Teams stay together around you, and most of them never work out why."
+hidden = "You keep a quiet list of everything you did for others. You would never show it to anyone. You hope they have noticed."
+need = "Trust, a team that says thank you, and a door you can close."
+blind = "You hint. Then you are hurt that nobody understood the hint."
+depth = "2027 turns your instinct into authority. People will follow you because they feel safe with you, and safety is rare. Say what you want in plain words, early, before it becomes resentment. You will be surprised how often the answer is yes."
+
+[[signs]]
+name = "Leo"
+title = "The Keynote"
+reading = "You give generously and you keep an eye on whether it was seen. You want to be admired for the right thing, which makes it complicated."
+traits = ["Makes the update sound like news", "First to clap for you", "Checked who liked it"]
+new_moon = "2 August"
+full_moon = "22 January"
+# web page only
+seen = "Presence. When you believe in something, other people start to believe in it too."
+hidden = "On the days without applause you wonder whether the work was any good. It was. You were tired."
+need = "A stage, honest feedback in private, and people who can take a joke."
+blind = "You hear a small correction as a full review."
+depth = "Jupiter, the planet of luck, stays in your sign until 26 July. It comes by once every twelve years. The first half of 2027 is the time to be visible: the talk, the pitch, the post, the bigger role. Later in the year you turn all that attention into something solid."
+
+[[signs]]
+name = "Virgo"
+title = "The Debugger"
+reading = "You saw the mistake on slide nine and spent ten minutes deciding whether to say it. You hold everyone to a standard. Yourself to a crueller one."
+traits = ["Has a list for the lists", "Fixes it without telling you", "Relaxes after this one thing"]
+new_moon = "31 August"
+full_moon = "21 February"
+# web page only
+seen = "Reliability. If you say it is done, nobody checks."
+hidden = "You think your value is in being useful. You are not sure what is left when there is nothing to fix."
+need = "Clear expectations, quiet mornings, and someone who tells you it is enough."
+blind = "You help before anyone has asked, then wonder why you are exhausted."
+depth = "Jupiter, the planet of luck, enters your sign on 26 July. It has been gone for twelve years. Use the first half of 2027 to clear space, because the second half brings offers. Say yes before you feel qualified. You were qualified three years ago."
+
+[[signs]]
+name = "Libra"
+title = "The Dealmaker"
+reading = "You can argue both sides, so everyone thinks you agree with them. You have an opinion. You are waiting for a good moment to have it."
+traits = ["Rewrote that message four times", "Makes conflict sound polite", "Will decide after lunch"]
+new_moon = "30 September"
+full_moon = "22 March"
+# web page only
+seen = "Ease. Difficult people behave better when you are in the meeting."
+hidden = "Keeping the peace costs you something each time. You have started to notice the bill."
+need = "Fairness, beautiful tools, and a colleague who asks what you want and waits."
+blind = "You call it weighing the options. The decision was made last week."
+depth = "2027 asks you to pick a side: yours. A negotiation or a partnership reaches the point where charm is no longer enough and a clear number is needed. Say it first. The relationship survives. It gets better, in fact, because now they know who they are dealing with."
+
+[[signs]]
+name = "Scorpio"
+title = "The Deep Diver"
+reading = "You notice what people leave out. You say little about yourself, and later you wonder why nobody knows you."
+traits = ["Knew it weeks ago", "Reads the whole contract", "Trusts four people"]
+new_moon = "29 October"
+full_moon = "21 April"
+# web page only
+seen = "Focus. When you want to understand something, it does not stand a chance."
+hidden = "You test people without telling them there is a test. Some of them would have passed if you had said so."
+need = "Real problems, real trust, and no small talk before ten."
+blind = "You keep control by keeping quiet. It looks like distance from the outside."
+depth = "In 2027 you get to the bottom of something that has bothered you for a long time: a number that never made sense, a role that never fitted. What you find gives you power. Share it with one more person than you normally would. That is how it turns into influence."
+
+[[signs]]
+name = "Sagittarius"
+title = "The Explorer"
+reading = "You need a horizon. Give you a routine and you will plan an escape. You promise big, and you mean it every time."
+traits = ["Has a flight tab open", "Honest a second too early", "Read half of ten good books"]
+new_moon = "28 November"
+full_moon = "19 June"
+# web page only
+seen = "Optimism. You make a risky plan sound like a story people want to be part of."
+hidden = "Sometimes you leave before anyone can ask you to stay. It feels like freedom until about Sunday evening."
+need = "Freedom, a big question, and a person who handles the invoices."
+blind = "You think the answer is somewhere else. Often it is on your desk."
+depth = "2027 widens your map: a course, a country, a field you know nothing about. Follow the curiosity and take notes, because something you pick up along the way becomes useful at home. This time, tell people when you will be back. Then come back."
+
+[[signs]]
+name = "Capricorn"
+title = "The Architect"
+reading = "You were a serious child. You have a five-year plan and a version of it you don't tell anyone. Rest feels like something you still have to earn."
+traits = ["Early, and pretending not to be", "Dry humour, no warning", "Celebrates by raising the goal"]
+new_moon = "7 January"
+full_moon = "18 July"
+# web page only
+seen = "Authority. People assume you are in charge, even in meetings you were only invited to."
+hidden = "You reached the thing you wanted and felt it for one evening. Then you looked for the next thing."
+need = "Responsibility with real power attached, and a friend who drags you out of the office."
+blind = "You don't ask for help. You mention that you are busy."
+depth = "In 2027 the plan becomes visible. Others finally see what you have been building and want to be part of it. Let them carry some of the weight, including the parts they will do differently. The structure holds without you holding it. That was the point of building it."
+
+[[signs]]
+name = "Aquarius"
+title = "The Prototype"
+reading = "You love people in general and find them difficult one by one. You were early to most things you now hear about in meetings."
+traits = ["Disagrees to see what happens", "Said it two years ago", "Leaves without saying goodbye"]
+new_moon = "6 February"
+full_moon = "17 August"
+# web page only
+seen = "Originality. You ask the question that makes the plan fall apart, and then a better plan appears."
+hidden = "You act as if you don't care about belonging. You check who is going before you say no."
+need = "Freedom to experiment, clever company, and no dress code."
+blind = "You explain the idea and forget to explain why anyone should care."
+depth = "The world catches up with you in 2027. An idea people smiled at starts to sound reasonable, and somebody will present it as new. Be in the room when that happens. Find your old notes, put a date on them and make it easy for others to join in."
+
+[[signs]]
+name = "Pisces"
+title = "The Visionary"
+reading = "You feel the end of a project before the numbers show it. You say it's just a feeling. It has been right too often to be just that."
+traits = ["Was listening, just elsewhere", "Best ideas in the shower", "Said yes to be kind"]
+new_moon = "8 March"
+full_moon = "16 September"
+# web page only
+seen = "Imagination. You describe something that does not exist yet and people start to miss it."
+hidden = "You disappear when it gets too loud. People think you lost interest. You were full."
+need = "Quiet, meaning, and somebody who turns the vision into a calendar."
+blind = "You rescue projects that should have been allowed to end."
+depth = "In 2027 your intuition asks to be taken seriously, by you first. Write the hunches down with a date next to them. By autumn you will have evidence. Protect your mornings and your energy, and say no kindly, once, without the long explanation."
+
+[[themes]]
+name = "Beginnings"
+line = "Something in you is done waiting. The first version will be a bit embarrassing. Show it to people anyway."
+start = "Launch the small version. Nobody is waiting for it to be perfect."
+harvest = "The thing that was a side note has a name now."
+actions = ["Start one thing before you feel ready", "Send the first email this week", "Tell three people about the idea"]
+# web page only
+depth = "Year one of a nine-year cycle. You have outgrown something and you may not have said it out loud yet. The discomfort of the last months was preparation. What you plant in 2027 sets the direction for years, so choose what you want to be busy with, and let the rest be small."
+prompt = "I want to start [idea] this year. Ask me five questions, one at a time. Then give me the smallest first step I can finish in one week."
+
+[[themes]]
+name = "Alliances"
+line = "You have proved that you can do it alone. You can stop proving it now."
+start = "Suggest the project you two keep talking about."
+harvest = "A partnership shows what it is worth. Write the terms down."
+actions = ["Ask someone you admire to build something small", "Praise one colleague in public every month", "Turn one competitor into a lunch"]
+# web page only
+depth = "Year two is about other people. Progress feels slower because it no longer depends only on you. That is uncomfortable if you like control. Watch who gives you energy after the meeting and who takes it. Your most important decision in 2027 is a person."
+prompt = "Here is what I do well: [list]. Here is what drains me: [list]. Describe the ideal partner for my work, and where I could meet them."
+
+[[themes]]
+name = "Being Seen"
+line = "You do good work and hope that someone notices. Hope is a poor strategy. Say what you do."
+start = "Publish the post you have rewritten six times."
+harvest = "Someone quotes your own idea back to you. Take the credit."
+actions = ["Share one thing you learned every month", "Say yes to one stage or podcast", "Rewrite your bio so your grandmother gets it"]
+# web page only
+depth = "Year three puts you in the light. It is the year for your name, your voice and your personal brand. You may feel that showing yourself is vain. Look at who is visible in your field without being better than you. People can only choose you if they know what you stand for."
+prompt = "Interview me about my work with six questions, one at a time. Then name the three topics I should be known for, in my own words."
+
+[[themes]]
+name = "Foundations"
+line = "You keep solving the same problem because it is faster than fixing it. This year you fix it."
+start = "Pick the process everyone complains about. Rebuild it."
+harvest = "The new system holds. You get your Thursdays back."
+actions = ["Fix one process that annoys everyone", "Write down what only you know how to do", "Cancel one meeting and see who misses it"]
+# web page only
+depth = "Year four is building work. You transform how things are done: your processes, your organisation, your own days. Few people will clap while you do it. By autumn they will feel it. Be careful with the wish to do it all yourself. A system that needs you for everything is only a habit."
+prompt = "Here is a process we repeat every week: [describe it]. Show me which steps to delete, which to automate and which still need a human."
+
+[[themes]]
+name = "Transformation"
+line = "Something you thought was fixed has started to move. You felt it before you admitted it."
+start = "Say the change out loud. That is half of it."
+harvest = "The old structure no longer fits. Draw the new one."
+actions = ["Change one habit at work, yours first", "Spend a day in a job that isn't yours", "Drop one rule nobody can explain"]
+# web page only
+depth = "Year five is the middle of the cycle, and the middle moves. A role, a team or a belief about yourself changes shape. You may try to hold on to the old version because you know how to be good in it. Let it be messy for a while. You are the one holding the lever."
+prompt = "We want to change [thing] in our organisation. Play the most sceptical person in the room. Ask me your three hardest questions, one at a time."
+
+[[themes]]
+name = "Leadership"
+line = "People already follow you. You are the last one to notice. Lead as if you had been asked."
+start = "Offer to own the thing that nobody owns."
+harvest = "Someone you supported outgrows you a little. That is the trophy."
+actions = ["Hand over one task you love", "Ask your team what you should stop doing", "Mentor someone who is too shy to ask"]
+# web page only
+depth = "Year six gives you responsibility, with or without the title. Your ideas have weight this year, and so do your moods. The hard part is the difference between caring and carrying. You can support people without doing it for them. Say difficult things early, while they are still small."
+prompt = "I have a difficult conversation coming up about [topic]. Play the other person. Afterwards, tell me where I was unclear and where I was unkind."
+
+[[themes]]
+name = "Knowledge"
+line = "You are tired of knowing a little about everything. Go deep on one thing and be bad at it first."
+start = "Sign up. Open the book. Ask the beginner question."
+harvest = "You explain something hard in one sentence. The room goes quiet."
+actions = ["Give one subject an hour a week", "Read a book from a field you don't know", "Teach something the week you learn it"]
+# web page only
+depth = "Year seven turns inward. You will want fewer meetings and better questions. Others may read it as distance, so tell them you are studying. What you learn in 2027 becomes your authority later. Let yourself be a beginner in front of people. It is braver than it looks."
+prompt = "Teach me [subject] in ten short lessons. After each one, test me with a question and wait for my answer before you go on."
+
+[[themes]]
+name = "Ambition"
+line = "You have been polite about what you want. The numbers are on your side this year. Name yours first."
+start = "Send the proposal with the price you want."
+harvest = "Something you asked for comes back as a yes."
+actions = ["Raise one price, or ask for a raise", "Write down your number for 2027", "Say no to one good thing for a great one"]
+# web page only
+depth = "Year eight is harvest, money and power. You have earned a bigger room, and you may still feel you should be grateful for the small one. You can be both grateful and expensive. Ask for the budget, the raise, the seat. Then use the power in a way you would respect in someone else."
+prompt = "I am going to ask for [raise, budget or price]. Be a tough but fair negotiator. Push back three times, then coach me on my answers."
+
+[[themes]]
+name = "Letting Go"
+line = "You are holding something that ended a while ago. Put it down. Your hands are needed elsewhere."
+start = "Close the oldest open thing on your list."
+harvest = "There is space now. Leave it empty for a week."
+actions = ["Finish or bury one zombie project", "Leave one group chat you never read", "Thank someone who helped you get here"]
+# web page only
+depth = "Year nine closes the cycle. Projects end, roles end, and some versions of you end with them. You may feel tired without knowing why. That is the weight of open things. Finish well, thank people and resist starting something new just to avoid the quiet. The next beginning is one year away."
+prompt = "Here are all my projects: [list]. For each one ask me: would I start this today? Then help me plan a kind ending for the ones I say no to."
+
+[[wishes]]
+name = "Focus"
+sub = "one thing, done well"
+line = "You asked for focus. You already know what has to go."
+actions = ["Keep the first hour of Tuesday free", "Work 25 minutes a day with one tab open", "Choose one goal per quarter and print it"]
+
+[[wishes]]
+name = "Courage"
+sub = "say it, send it, do it"
+line = "You asked for courage. You had it before you pressed the button."
+actions = ["Once a month, do what makes your ears go red", "Ask the question everyone is avoiding", "Collect ten rejections"]
+
+[[wishes]]
+name = "Growth"
+sub = "bigger, wiser, further"
+line = "You asked for growth. Expect it to feel like being lost at first."
+actions = ["Meet one person a month outside your field", "Ask for feedback before you feel finished", "Track one number that matters, every Friday"]
+
+[[wishes]]
+name = "Calm"
+sub = "steady hands, clear head"
+line = "You asked for calm. Most of what feels urgent belongs to someone else."
+actions = ["Take one lunch a week without a screen", "Answer one urgent email tomorrow", "Walk around the block before big decisions"]
+
+# Where Jupiter stands, seen from each sign (web page)
+[[houses]]
+name = "Your own name"
+line = "Your profile, your voice, your ideas. Luck comes when you sign your work."
+
+[[houses]]
+name = "Money"
+line = "Prices, budgets, salary talks. Luck comes when you say the number."
+
+[[houses]]
+name = "Words"
+line = "Pitches, posts, brave emails. Luck comes when you press send."
+
+[[houses]]
+name = "Your base"
+line = "Team, office, home. Luck comes from the people who already know you."
+
+[[houses]]
+name = "Play"
+line = "Side projects and odd prototypes. Luck comes when nobody asked for it."
+
+[[houses]]
+name = "Craft"
+line = "Routines, tools, processes. Luck comes from doing the ordinary thing well."
+
+[[houses]]
+name = "Partnerships"
+line = "Clients, allies, co-founders. Luck arrives with another person."
+
+[[houses]]
+name = "Big bets"
+line = "Investors, shared risk, other people's money. Luck comes when you trust carefully."
+
+[[houses]]
+name = "Distance"
+line = "Travel, study, new markets. Luck comes from far away."
+
+[[houses]]
+name = "Career"
+line = "Titles, stages, visibility. Luck comes when you step forward."
+
+[[houses]]
+name = "Your network"
+line = "Communities and old contacts. Luck comes from someone you haven't called in a while."
+
+[[houses]]
+name = "Quiet work"
+line = "Research, rest, things nobody sees yet. Luck comes when you stop pushing."

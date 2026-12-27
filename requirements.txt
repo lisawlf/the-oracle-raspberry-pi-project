@@ -1,0 +1,3 @@
+# Only for trying it on a computer. On the Pi, install.sh takes care of everything.
+pygame>=2.5
+pillow>=10

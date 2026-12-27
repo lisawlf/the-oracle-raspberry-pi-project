@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Oracle: your 2027 reading</title>
+<meta name="description" content="Your full 2027 reading from The Oracle.">
+<meta name="theme-color" content="#0C0E20">
+<style>
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Medium.ttf");font-weight:500 800;font-display:swap}
+:root{--bg:#0C0E20;--ink:#F4F3FF;--soft:#A9AED6;--line:#2E3462;--panel:#15182F}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 12px/1.7 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-wrap:break-word}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:460px;margin:0 auto;padding:56px 0 72px;width:calc(100% - 88px)}
+section{margin-top:52px}
+h1,h2,h3,p,ul,ol{margin:0}
+h2{font-size:15px;font-weight:500;line-height:1.35;margin-bottom:12px}
+h3{font-size:12px;font-weight:500;margin-bottom:3px}
+p+p{margin-top:10px}
+.soft{color:var(--soft)}
+.center{text-align:center}
+.px{display:block;margin:0 auto;image-rendering:pixelated;max-width:100%;height:auto}
+.head{text-align:center}
+.head .px{margin-bottom:14px}.head h1 .px{margin:28px auto 0}.head h1+.lead{margin-top:28px}
+.role{font-size:16px;font-weight:500;margin-top:16px}
+.lead{font-size:14px;line-height:1.65;margin-top:18px}
+.moons{display:block;margin:44px auto 0;width:min(210px,75%)}
+.traits{list-style:none;padding:0;margin-top:18px}
+.traits li{padding:7px 0 7px 23px;position:relative;font-weight:500}
+.traits li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:12px;background:var(--ink);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.pair>div+div{margin-top:20px}
+.date{display:grid;grid-template-columns:9.5em 1fr;gap:3px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.date b{font-weight:500}
+.date small{display:block;color:var(--soft);font-size:10.5px;margin-top:2px}
+.bar{display:grid;grid-template-columns:7em 1fr;align-items:center;gap:10px;margin-top:7px}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:240px}
+.cells i{height:11px;border:1px solid var(--soft)}
+.cells i.on{background:var(--ink);border-color:var(--ink)}
+.todo{list-style:none;padding:0}
+.todo label{display:flex;gap:11px;padding:9px 0;cursor:pointer;min-height:40px}
+.todo input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--ink)}
+.todo input:checked+span{color:var(--soft);text-decoration:line-through}
+.prompt{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+button,.btn{display:inline-block;font:inherit;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:11px;padding:11px 18px;margin-top:16px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#fff}
+:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.steps{padding-left:1.6em}
+.steps li{padding:5px 0 5px 4px}
+.bye{border-top:1px solid var(--line);padding-top:40px;text-align:center}
+.fine{font-size:10.5px;margin-top:30px}
+@media(max-width:480px){.date{grid-template-columns:1fr}section{margin-top:46px}}
+@media(max-width:480px){.px{max-width:86%!important;height:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="app"><noscript>This page needs JavaScript to show your reading.</noscript></main>
+<script>
+const D = /*DATA*/;
+const app = document.getElementById("app");
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const p = (t, c) => el("p", c, t);
+const title = (t, scale, tag = "h2") => {           // script titles are small images
+  const i = D.img[t], h = el(tag), im = new Image();
+  im.src = i[0]; im.width = i[1] * scale; im.height = i[2] * scale; im.alt = t; im.className = "px";
+  if (D.smooth) im.style.imageRendering = "auto"; h.style.margin = 0; h.append(im); return h;
+};
+const sec = (head, ...kids) => el("section", "", ...(head ? [el("h2", "", head)] : []), ...kids);
+const M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const key = s => { const a = s.split(" "); return (a[2] || 2027) * 10000 + M.indexOf(a[1]) * 100 + +a[0]; };
+
+function moons() {
+  const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 300 30"); s.setAttribute("class", "moons"); s.setAttribute("aria-hidden", "true");
+  [0, .28, .5, 1, .5, .28, 0].forEach((lit, i) => {
+    const x = 24 + i * 42, r = 11, right = i <= 3 ? 1 : 0;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", 15); c.setAttribute("r", r);
+    c.setAttribute("fill", lit === 1 ? "#F4F3FF" : "none"); c.setAttribute("stroke", "#F4F3FF"); s.append(c);
+    if (lit > 0 && lit < 1) {
+      const d = document.createElementNS(NS, "path"), rx = Math.abs(1 - 2 * lit) * r;
+      d.setAttribute("d", `M${x} 4A${r} ${r} 0 0 ${right} ${x} 26A${rx} ${r} 0 0 ${1 - right} ${x} 4`);
+      d.setAttribute("fill", "#F4F3FF"); s.append(d);
+    }
+  });
+  return s;
+}
+
+function decode(h) {
+  const m = /^#([0-9a-z]{12})(\d{1,5})$/.exec(h); if (!m) return null;
+  const [s, t, w, a1, a2, a3, mt, by, q, l, c, f] = [...m[1]].map(x => parseInt(x, 36));
+  const sign = D.signs[s], theme = D.themes[t], wish = D.wishes[w], step = D.steps[mt];
+  if (!sign || !theme || !wish || !step) return null;
+  const actions = [theme.actions[a1], wish.actions[a2], D.ai_actions[a3]], ask = D.match.questions[q];
+  if (actions.includes(undefined) || !ask || !D.by[by] || Math.max(l, c, f) > 10) return null;
+  const house = (4 - s + 12) % 12;
+  return { sign, theme, wish, actions, ask, by: D.by[by], bars: [["Luck", l], ["Courage", c], ["Focus", f], ["Curiosity", 10]],
+    mate: D.signs[(s + step[0]) % 12], why: D.match[step[1]], luck: [D.houses[house], D.houses[(house + 1) % 12]], no: m[2].padStart(3, "0"), code: m[1] + m[2] };
+}
+
+function footer() {
+  const a = el("a", "btn", D.page.link_text); a.href = D.page.link_url;
+  return el("section", "bye", title("Stay nerdy", 1.5, "p"), el("p", "", " "), title("Stay curious", 1.5, "p"),
+    p(D.page.credit, "lead"), a,
+    p("The dates for moons, Mercury and Jupiter are astronomy. The rest is for you to decide.", "fine soft"));
+}
+
+function show() {
+  app.replaceChildren(); scrollTo(0, 0);
+  const r = decode(location.hash);
+  if (!r) {
+    app.append(el("header", "head", title("The Oracle", 2, "h1"),
+      p("Every reading starts on paper. Scan the QR code on your receipt to open yours.", "lead")), footer());
+    return;
+  }
+  document.title = `${r.sign.name}, ${r.sign.title}: your 2027`;
+  const { sign, theme, wish } = r;
+  app.append(el("header", "head", title("The Oracle", 1.5, "p"), p(`Reading No. ${r.no}`, "soft"), el("p", "", " "),
+    title(sign.name, 2, "h1"), p(sign.title, "role")), p(sign.reading, "lead"),
+    el("ul", "traits", ...sign.traits.map(t => el("li", "", t))));
+  app.append(sec("How you move through work", el("div", "pair",
+    ...[["What others see in you", sign.seen], ["What you keep to yourself", sign.hidden], ["What you need to do your best work", sign.need], ["Your blind spot", sign.blind]]
+      .map(([h, t]) => el("div", "", el("h3", "", h), p(t, "soft"))))));
+  app.append(sec("Your 2027", p(sign.depth)), moons());
+  app.append(el("section", "", p("2027 is your year of", "center soft"), el("p", "", " "), title(theme.name, 2), p(theme.line, "lead"), p(theme.depth)));
+  app.append(sec("Your forecast", ...r.bars.map(([n, v]) => {
+    const c = el("div", "cells"); c.setAttribute("role", "img"); c.setAttribute("aria-label", `${v} out of 10`);
+    for (let i = 0; i < 10; i++) c.append(el("i", i < v ? "on" : ""));
+    return el("div", "bar", el("span", "", n), c);
+  })));
+  const dates = [[sign.new_moon, "New moon in " + sign.name, theme.start], [sign.full_moon, "Full moon in " + sign.name, theme.harvest]]
+    .sort((a, b) => key(a[0]) - key(b[0]));
+  dates.push(...D.retro.map((d, i) => [d, "Mercury retrograde", ["Back up your files. Old contacts write to you.", "Read contracts twice. Launch later if you can.", "Say it again in simpler words. Someone misheard."][i]]));
+  app.append(sec("Save these dates", ...dates.map(([d, w, t]) => el("div", "date", el("b", "", d), el("div", "", t, el("small", "", w))))));
+  app.append(sec("Where your luck sits", p("Jupiter is the planet of luck. It changes sign on 26 July, and your luck moves with it.", "soft"), el("p", "", " "),
+    ...r.luck.map((h, i) => el("div", "date", el("b", "", (i ? "After" : "Until") + " 26 July"), el("div", "", el("h3", "", h.name), p(h.line, "soft"))))));
+  const store = "oracle-" + r.code; let done = [];
+  try { done = JSON.parse(localStorage.getItem(store)) || []; } catch {}
+  app.append(sec("3 things to take with you", p(wish.line), el("ul", "todo", ...r.actions.map((a, i) => {
+    const c = el("input"); c.type = "checkbox"; c.checked = !!done[i];
+    c.onchange = () => { done[i] = c.checked; try { localStorage.setItem(store, JSON.stringify(done)); } catch {} };
+    return el("li", "", el("label", "", c, el("span", "", a)));
+  }))));
+  const b = el("button", "", "Copy prompt");
+  b.onclick = async () => { try { await navigator.clipboard.writeText(theme.prompt); b.textContent = "Copied"; } catch { b.textContent = "Please select and copy the text"; } setTimeout(() => b.textContent = "Copy prompt", 2500); };
+  app.append(sec("Ask an AI in January", p("Fill in the brackets and paste this into the AI you like best.", "soft"), el("p", "", " "), el("div", "prompt", theme.prompt), b));
+  app.append(sec("Your cosmic match", p(`${r.mate.name}, ${r.mate.title}. ${r.why} Have a coffee before ${r.by} and ask: “${r.ask}”`)));
+  app.append(sec("How to enter the new year", el("ol", "steps", ...[
+    "On 31 December, write down one thing you are done with. One line. Throw it away.",
+    "At midnight, think of the wish on the back of your receipt. Tell nobody.",
+    "On 1 January, do nothing useful before noon.",
+    "On your first working day, do the smallest of your three things before you open your inbox."].map(t => el("li", "", t)))));
+  app.append(moons(), footer(), p("This page knows your reading, not you. No name, no photo, no birthday.", "fine soft center"));
+}
+addEventListener("hashchange", show); show();
+
+// stars
+const cv = document.getElementById("sky"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stars = [];
+function size() {
+  const k = devicePixelRatio || 1; cv.width = innerWidth * k; cv.height = innerHeight * k; g.setTransform(k, 0, 0, k, 0, 0);
+  stars = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => [Math.random() * innerWidth, Math.random() * innerHeight, Math.random() < .14 ? 5 : 1, Math.random() * 6.3]);
+  draw(0);
+}
+function draw(t) {
+  g.clearRect(0, 0, innerWidth, innerHeight); g.fillStyle = "#A9AED6";
+  for (const [x, y, r, f] of stars) {
+    g.globalAlpha = .28 + .22 * Math.sin(t / 1400 + f);
+    if (r === 1) g.fillRect(x, y, 1.6, 1.6);
+    else { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i * Math.PI / 4; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); }
+  }
+}
+addEventListener("resize", size); size();
+if (!still) setInterval(() => { if (!document.hidden) draw(performance.now()); }, 90);
+</script>
+</body>
+</html>
