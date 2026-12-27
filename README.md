@@ -4,6 +4,8 @@ A little fortune-telling photo booth for New Year. Tap in your birthday, choose 
 
 It runs on a Raspberry Pi and works without WiFi. The horoscopes are about work and ideas, made for an office or startup party.
 
+<img src="images/booth.jpg" width="560" alt="The Oracle on a desk: small touchscreen, thermal printer and a power bank">
+
 ![Sample receipt: photo, sign, theme of the year, dates, three things to do, QR code](images/receipt.jpg)
 
 **[See a sample results page](https://lisawlf.com/oracle/#07121522176727)**, which is what guests get when they scan the QR code.
@@ -45,7 +47,7 @@ Press Esc to quit. To make one sample receipt as `preview.png`:
 | Camera | Freenove 8 MP, IMX219, 120° lens | A wide lens helps when people stand close. |
 | Printer | NetumScan NS1809DD, 58 mm, USB | Any 58 mm printer that understands ESC/POS and has 384 dots per line should work. |
 | Paper | 57 mm thermal paper rolls | One reading uses about 40 cm. |
-| Power | 5 V power supply made for your Pi | A weak one causes restarts. |
+| Power | 5 V power supply made for your Pi | A weak one causes restarts. A power bank works too, as in the photo. |
 | Memory card | microSD, 64 GB | 32 GB is enough. |
 | Extras | USB mouse and keyboard for the setup, pens for the wishes | |
 
