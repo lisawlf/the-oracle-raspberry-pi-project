@@ -4,7 +4,12 @@ A little fortune-telling photo booth for New Year. Tap in your birthday, choose 
 
 It runs on a Raspberry Pi and works without WiFi. The horoscopes are about work and ideas, made for an office or startup party.
 
-<img src="images/booth.jpg" width="560" alt="The Oracle on a desk: small touchscreen, thermal printer and a power bank">
+<p>
+<img src="images/demo.webp" width="270" alt="A guest picks a wish, the camera counts down and the receipt prints">
+<img src="images/booth.jpg" width="428" alt="The Oracle on a desk: small touchscreen, thermal printer and a power bank">
+</p>
+
+[Watch the clip as a video](images/demo.mp4) (12 seconds, no sound, printing sped up)
 
 ![Sample receipt: photo, sign, theme of the year, dates, three things to do, QR code](images/receipt.jpg)
 
@@ -146,6 +151,7 @@ The moon, Mercury and Jupiter dates are astronomy for 2027 (Vienna time), so a n
 | --- | --- |
 | Strange characters halfway through a print | The printer gets data too fast. Raise `chunk_delay` in `config.toml`, for example to `0.12`. |
 | "Printer not connected" | Check that it's switched on and plugged in. After the first installation, restart the Pi once. |
+| Lines look squashed or cut | Let the paper run out freely and don't hold it while it prints. |
 | Faces are too dark | Raise `brightness` in `config.toml`. |
 | Black screen | Unplug the power and reseat the ribbon cable. |
 | The Pi restarts by itself | Use a stronger power supply and check the plug. |
